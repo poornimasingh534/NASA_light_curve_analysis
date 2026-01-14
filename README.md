@@ -7,9 +7,18 @@ This initiative conducts a time-series examination of light curve data from TESS
 
 ## 🛰 Data Source
 - Mission: NASA TESS  
-- File Format: FITS (.fits)  
-- Data Type: Light Curve  
-- Flux Utilized: PDCSAP_FLUX  
+- File Format: FITS (.fits)    
+- Flux Utilized: PDCSAP_FLUX 
+###  Why PDCSAP_FLUX?
+The PDCSAP flux is processed by the TESS pipeline to remove instrumental systematics and long-term trends, making it suitable for variability and period analysis.
+
+---
+### Columns used
+- TIME – Time of observation (days)
+- PDCSAP_FLUX – Corrected stellar flux
+- QUALITY – Data quality flags
+
+Only data points with QUALITY == 0 and valid numerical values were used to ensure reliable scientific analysis.
 
 ---
 
@@ -40,7 +49,7 @@ This initiative conducts a time-series examination of light curve data from TESS
 - Flux adjusted using the median value
 
 ### Detrending
-- Employed Savitzky–Golay filter to eliminate long-term trends
+- used Savitzky–Golay filter to eliminate long-term trends
 
 ### Period Detection
 - Applied Lomb–Scargle periodogram
@@ -51,9 +60,28 @@ This initiative conducts a time-series examination of light curve data from TESS
 
 ---
 
-## 📊Results
-- A distinct periodic signal was identified
-- Period verified through the phase-folded light curve
+## OutcomesThe TESS light curve showed a distinct periodic signal.
+A prominent dominant peak may be seen in the Lomb-Scargle periodogram.
+A smooth and consistent pattern may be seen in the phase-folded light curve.
+
+Detected Period: The time frame (in days) that corresponds to the strongest Lomb-Scargle peak
+
+---
+## scientific interpretation
+The phase-folded light curve and observed periodicity point to inherent star variability. Among the potential astrophysical reasons are:
+Rotation of stars with surface characteristics like star spots
+Variability in pulsation
+Binary system modulation (based on the geometry of the light curve)
+
+Instead of transit-like events, rotational or pulsational variability is favored by the phase-folded curve's smoothness
+
+---
+## Limitations
+- Analysis limited to single-sector TESS data
+- No formal uncertainty or false-alarm probability estimation
+- No cross-matching with known variable star catalogs
+
+These limitations are typical for an introductory astronomy research project.
 
 ---
 
@@ -66,4 +94,8 @@ This initiative conducts a time-series examination of light curve data from TESS
 ---
 
 ## Internship Relevance
-This project showcases essential skills needed for internships in observational astronomy and undergraduate research initiatives.
+This project demonstrates skills relevant to astronomy and astrophysics internships, including:
+- Handling real NASA observational data
+- Astronomical time-series preprocessing
+- Period detection using professional methods
+- Scientific interpretation of light curve
